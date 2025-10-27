@@ -1,7 +1,6 @@
-#include "../include/advanced_array_function.h"
-
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdlib.h> 
+
 
 static int max_int(int a, int b) {
     return a > b ? a : b;
@@ -22,7 +21,6 @@ int max_subarray_sum(int* nums, int size) {
 
     return max_so_far;
 }
-
 
 
 int length_of_lis(int* nums, int numsSize) {
@@ -48,6 +46,7 @@ int length_of_lis(int* nums, int numsSize) {
     return max_len;
 }
 
+
 typedef struct {
     int start;
     int end;
@@ -69,11 +68,10 @@ int* merge(int* intervals_flat, int intervalsSize, int* returnSize) {
         return NULL;
     }
 
- 
     Interval* intervals_struct_arr = (Interval*)malloc(intervalsSize * sizeof(Interval));
     if (intervals_struct_arr == NULL) {
         *returnSize = 0;
-        return NULL; 
+        return NULL;
     }
 
     for (int i = 0; i < intervalsSize; i++) {
@@ -88,23 +86,23 @@ int* merge(int* intervals_flat, int intervalsSize, int* returnSize) {
     Interval* merged_intervals_result = (Interval*)malloc(intervalsSize * sizeof(Interval));
     if (merged_intervals_result == NULL) {
         free(intervals_struct_arr);
-        *returnSize = 0;
-        return NULL; 
+                *returnSize = 0;
+        return NULL;
+    }
 
     int current_merged_count = 0;
 
-    merged_intervals_result[current_merged_count] = intervals_struct_arr[0]; 
+    merged_intervals_result[current_merged_count] = intervals_struct_arr[0];
 
     for (int i = 1; i < intervalsSize; i++) {
         Interval last_merged = merged_intervals_result[current_merged_count];
         Interval current_interval = intervals_struct_arr[i];
 
-
         if (current_interval.start <= last_merged.end) {
-        
+   
             merged_intervals_result[current_merged_count].end = max_int(last_merged.end, current_interval.end);
         } else {
-        
+
             current_merged_count++;
             merged_intervals_result[current_merged_count] = current_interval;
         }
@@ -113,13 +111,12 @@ int* merge(int* intervals_flat, int intervalsSize, int* returnSize) {
 
     *returnSize = current_merged_count + 1;
 
-   
     int* result_flat = (int*)malloc((*returnSize) * 2 * sizeof(int));
     if (result_flat == NULL) {
         free(intervals_struct_arr);
         free(merged_intervals_result);
         *returnSize = 0;
-        return NULL; 
+        return NULL;
     }
 
     for (int i = 0; i < *returnSize; i++) {
@@ -127,10 +124,9 @@ int* merge(int* intervals_flat, int intervalsSize, int* returnSize) {
         result_flat[2 * i + 1] = merged_intervals_result[i].end;
     }
 
-   
+
     free(intervals_struct_arr);
     free(merged_intervals_result);
 
     return result_flat;
 }
-
